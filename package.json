@@ -1,0 +1,42 @@
+{
+  "name": "plataforma-impressora-3d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:deno": "cd supabase/functions && deno test --allow-env tests/",
+    "test:slicer": "cd slicer && python -m pytest -q tests",
+    "test:db": "bash tests/db/run.sh",
+    "test:e2e": "node tests/e2e/smoke.mjs",
+    "test:all": "npm run typecheck && npm test && npm run test:deno && npm run test:slicer && npm run test:db"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.45.4",
+    "lucide-react": "0.441.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.26.2",
+    "three": "0.168.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.0.1",
+    "@types/node": "^20.16.5",
+    "@types/react": "18.3.5",
+    "@types/react-dom": "18.3.0",
+    "@types/three": "0.168.0",
+    "@vitejs/plugin-react": "4.3.1",
+    "autoprefixer": "10.4.20",
+    "jsdom": "^25.0.0",
+    "postcss": "8.4.47",
+    "tailwindcss": "3.4.11",
+    "typescript": "5.5.4",
+    "vite": "5.4.6",
+    "vitest": "2.1.1"
+  }
+}

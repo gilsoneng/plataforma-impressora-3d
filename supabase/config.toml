@@ -1,0 +1,15 @@
+# Configuração das funções. Funções chamadas por terceiros (gateway, fatiador, agendador)
+# não exigem JWT do Supabase: elas validam a própria assinatura/token.
+project_id = "plataforma-impressora-3d"
+
+[functions.payment-webhook]
+verify_jwt = false
+
+[functions.slicer-callback]
+verify_jwt = false
+
+[functions.gallery-import]
+verify_jwt = false
+
+[functions.ai-poll]
+verify_jwt = false
